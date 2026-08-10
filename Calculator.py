@@ -16,35 +16,42 @@ def divide(a,b):
     return q
 def calculator():
     ch="yes"
+    history=[]
     while ch=="Yes" or ch=="yes" or ch=="Y" or ch=="y":
         operation=input("Enter operation:")
         if operation=="+":
             res=add(x,y)
             print(res)
+            history.append(res)
         elif operation=="-":
             res=subtract(x,y)
             print(res)
+            history.append(res)
         elif operation=="*":
             res=multiply(x,y)
             print(res)
+            history.append(res)
         elif operation=="/":
             try:
                 res=divide(x,y)
                 print(res)
+                history.append(res)
             except ZeroDivisionError:
                 print("Impossible to divide by zero")
+        elif operation in "Hh":
+            print(history)
         else:
             print("Invalid Input")
-    ch=input("Do you want to continue(Yes/No) ?")
+        ch=input("Do you want to continue(Yes/No) ?")
 #main
 try:
     print("===================================")
     print("     PYTHON CONSOLE CALCULATOR")
     print("===================================")
     print("Available operations")
-    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4. / Division")
+    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4./ Division\n5.H- View history")
     x=float(input("Enter the first number:"))
     y=float(input("Enter the second number:"))
-    caluclator()
+    calculator()
 except ValueError:
     print("Invalid input")
