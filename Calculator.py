@@ -14,6 +14,12 @@ def divide(a,b):
     #Function to divide two numbers
     q=a/b
     return q
+def percentage(a,b):
+    #Function to calculate a percentage of a number
+    return (a/100)*b
+def power(a,b):
+    #Function to calculate the power of a given number
+    return a**b
 def calculator():
     ch="yes"
     history=[]
@@ -38,8 +44,16 @@ def calculator():
                 history.append(res)
             except ZeroDivisionError:
                 print("Impossible to divide by zero")
+        elif operation=="%":
+            res=percentage(x,y)
+            print(res)
+            history.append(res)
         elif operation in "Hh":
             print(history)
+        elif operation=="^":
+            res=power(x,y)
+            print(res)
+            history.append(res)
         else:
             print("Invalid Input")
         ch=input("Do you want to continue(Yes/No) ?")
@@ -49,7 +63,7 @@ try:
     print("     PYTHON CONSOLE CALCULATOR")
     print("===================================")
     print("Available operations")
-    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4./ Division\n5.H- View history")
+    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4./ Division\n5.% Percentage\n6.^ Power\n7.H- View history")
     x=float(input("Enter the first number:"))
     y=float(input("Enter the second number:"))
     calculator()
