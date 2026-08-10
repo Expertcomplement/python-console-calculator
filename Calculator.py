@@ -20,6 +20,9 @@ def percentage(a,b):
 def power(a,b):
     #Function to calculate the power of a given number
     return a**b
+def square_root(a):
+    #Function to get the square root of a number
+    return a**0.5
 def calculator():
     ch="yes"
     history=[]
@@ -54,6 +57,10 @@ def calculator():
             res=power(x,y)
             print(res)
             history.append(res)
+        elif operation=="s":
+            res=square_root(x)
+            print(res)
+            history.append(res)
         else:
             print("Invalid Input")
         ch=input("Do you want to continue(Yes/No) ?")
@@ -62,8 +69,10 @@ try:
     print("===================================")
     print("     PYTHON CONSOLE CALCULATOR")
     print("===================================")
+    print("\n")
     print("Available operations")
-    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4./ Division\n5.% Percentage\n6.^ Power\n7.H- View history")
+    print("--------------------")
+    print("1.+ Addition\n2.- Subtraction\n3.* Multiplcation\n4./ Division\n5.% Percentage\n6.^ Power\n7.s Square Root\n8.H View history")
     x=float(input("Enter the first number:"))
     y=float(input("Enter the second number:"))
     calculator()
